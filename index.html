@@ -1,78 +1,58 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UP Taxi Seva | One Way &amp; Outstation Cab</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:system-ui,sans-serif;background:#fffaf0;color:#1f2933;padding-bottom:70px}
-header{background:#14342b;color:#fff;padding:28px 16px;text-align:center}
-header h1{margin:0 0 6px;color:#ffc933}
-section{max-width:720px;margin:auto;padding:12px 16px}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
-td,th{border-bottom:1px solid #e5e0d0;padding:8px 6px;text-align:left}
-th{background:#ffc933}
-input,select{width:100%;box-sizing:border-box;padding:12px;margin:5px 0;font-size:16px}
-button,.btn{display:block;width:100%;padding:13px;border:0;border-radius:8px;background:#178a46;color:#fff;font-size:16px;text-align:center;text-decoration:none;box-sizing:border-box}
-.bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px;background:#fff}
-.bar .call{background:#14342b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#fff8ec;color:#1d2433;padding-bottom:76px}
+nav{position:sticky;top:0;z-index:2;background:#0f172a;padding:12px;display:flex;gap:16px;overflow-x:auto;white-space:nowrap}
+nav a{color:#fff;text-decoration:none}nav b{color:#fbbf24}
+header{background:linear-gradient(135deg,#0f172a,#1e3a8a 55%,#f59e0b);color:#fff;text-align:center;padding:56px 18px}
+header h1{font-size:2.2rem;margin:0;line-height:1.25}header .car{font-size:4rem}
+section{max-width:900px;margin:auto;padding:30px 16px}
+h2{text-align:center;margin:0 0 18px;font-size:1.6rem}h2:after{content:"";display:block;width:60px;height:4px;background:#f59e0b;margin:6px auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 6px 18px #0f172a1a}
+.card i{font-size:2.4rem;font-style:normal;display:block}.card b{display:block}.price{color:#b45309;font-weight:800}
+.box{background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 24px #0f172a22}
+input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #d6d3d1;border-radius:10px;font:inherit}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:40px;background:#16a34a;color:#fff;font:600 1rem Poppins,sans-serif;text-align:center;text-decoration:none}
+.tags span{display:inline-block;background:#1e3a8a;color:#fff;border-radius:30px;padding:7px 14px;margin:4px}
+details{background:#fff;border-radius:12px;padding:14px;margin:8px 0}summary{font-weight:600}
+footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:28px 16px}footer a{color:#fbbf24}
+.bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px;background:#fff}.bar .call{background:#1e3a8a}
 </style>
 </head>
 <body>
-<header>
-<h1>UP Taxi Seva</h1>
-<p>Uttar Pradesh mein One Way, Round Trip, Local aur Airport Taxi</p>
-</header>
-
-<section>
-<h2>Booking Enquiry</h2>
-<input id="f" placeholder="Kahan se">
-<input id="t" placeholder="Kahan tak">
-<input id="d" type="date" aria-label="Date">
-<select id="v"><option>Hatchback</option><option>Sedan</option><option>SUV Ertiga</option><option>Innova Crysta</option><option>Tempo Traveller</option></select>
-<button onclick="book()">WhatsApp par bhejein</button>
-</section>
-
-<section>
-<h2>Kiraya (per KM)</h2>
-<table>
-<tr><th>Gaadi</th><th>Seat</th><th>Rate</th></tr>
-<tr><td>Hatchback</td><td>3</td><td>₹9–15</td></tr>
-<tr><td>Sedan</td><td>4</td><td>₹10–16</td></tr>
-<tr><td>SUV (Ertiga)</td><td>6</td><td>₹14–20</td></tr>
-<tr><td>SUV Large (Crysta)</td><td>6–7</td><td>₹18–24</td></tr>
-<tr><td>Tempo Traveller</td><td>12–25</td><td>₹24–30</td></tr>
-<tr><td>Force Urbania</td><td>12–17</td><td>₹30–40</td></tr>
-<tr><td>Mini / Luxury Bus</td><td>21–40</td><td>₹45–65</td></tr>
-<tr><td>Luxury Car</td><td>3–4</td><td>₹65–95</td></tr>
-</table>
-</section>
-
-<section>
-<h2>Popular One Way Routes</h2>
-<table id="r"><tr><th>Route</th><th>KM</th><th>Sedan se</th><th>Ertiga se</th></tr></table>
-<p><small>Antim kiraya booking par confirm hoga. Toll, parking aur state tax ke baare mein pehle pooch lein.</small></p>
-</section>
-
-<section>
-<h2>Sampark</h2>
-<p>Phone / WhatsApp: <a href="tel:+919639906079">9639906079</a><br>
-Email: <a href="mailto:digitalgamehub03@gmail.com">digitalgamehub03@gmail.com</a></p>
-</section>
-
-<div class="bar">
-<a class="btn call" href="tel:+919639906079">📞 Call</a>
-<a class="btn" href="https://wa.me/919639906079">WhatsApp</a>
-</div>
+<nav><b>🚕 UP Taxi Seva</b><a href="#book">Booking</a><a href="#fleet">Gaadiyan</a><a href="#routes">Routes</a><a href="#contact">Sampark</a></nav>
+<header><div class="car">🚖</div><h1>Aapka Safar, Hamari Zimmedari</h1><p>Uttar Pradesh mein One Way, Round Trip, Local aur Airport Taxi</p><a class="btn" style="max-width:260px;margin:auto;background:#f59e0b" href="#book">Abhi Book Karein</a></header>
+<section id="book"><h2>Booking Enquiry</h2><div class="box">
+<select id="y"><option>One Way</option><option>Round Trip</option><option>Local Tour</option><option>Airport / Station</option></select>
+<input id="f" placeholder="Kahan se"><input id="t" placeholder="Kahan tak"><input id="d" type="date" aria-label="Date"><select id="v"></select>
+<button class="btn" onclick="book()">WhatsApp par bhejein</button></div></section>
+<section><h2>Hamari Services</h2><div class="grid" id="s"></div></section>
+<section id="fleet"><h2>Gaadiyan aur Kiraya</h2><div class="grid" id="c"></div></section>
+<section id="routes"><h2>Popular One Way Routes</h2><div class="grid" id="r"></div><p><small>Antim kiraya booking par confirm hoga. Toll, parking aur state tax pehle pooch lein.</small></p></section>
+<section style="text-align:center"><h2>Shehar</h2><div class="tags" id="ct"></div></section>
+<section><h2>Booking Kaise Karein</h2><div class="grid"><div class="card"><i>1️⃣</i>Form bharein</div><div class="card"><i>2️⃣</i>Kiraya confirm karein</div><div class="card"><i>3️⃣</i>Safar shuru karein</div></div></section>
+<section><h2>Sawal Jawab</h2>
+<details><summary>Kya one way cab milti hai?</summary>Ji haan, one way enquiry bhej sakte hain.</details>
+<details><summary>Kya toll aur parking kiraye mein shamil hai?</summary>Booking se pehle phone ya WhatsApp par confirm karein.</details>
+<details><summary>Booking kaise hogi?</summary>Form bharein, call karein ya WhatsApp karein.</details></section>
+<footer id="contact"><h3>UP Taxi Seva</h3><p>Phone / WhatsApp: <a href="tel:+919639906079">9639906079</a><br>Email: <a href="mailto:digitalgamehub03@gmail.com">digitalgamehub03@gmail.com</a></p></footer>
+<div class="bar"><a class="btn call" href="tel:+919639906079">📞 Call</a><a class="btn" href="https://wa.me/919639906079">WhatsApp</a></div>
 <script>
-[["Agra – Jaipur",244,"3,400","3,900"],["Noida – Jaipur",296,"4,150","4,750"],["Vrindavan – Jaipur",240,"3,350","3,850"],["Mathura – Jaipur",229,"3,200","3,650"],["Ghaziabad – Jaipur",312,"4,350","5,000"],["Greater Noida – Jaipur",312,"4,350","5,000"],["Lucknow – Jaipur",585,"8,200","9,350"],["Govardhan – Jaipur",214,"3,000","3,400"],["Agra – Ajmer",395,"5,550","6,300"],["Kanpur – Jaipur",521,"7,300","8,350"],["Agra – Sawai Madhopur",296,"4,150","4,750"],["Prayagraj – Jaipur",757,"10,600","12,100"]].forEach(function(x){
-document.getElementById("r").insertAdjacentHTML("beforeend","<tr><td>"+x[0]+"</td><td>"+x[1]+"</td><td>₹"+x[2]+"</td><td>₹"+x[3]+"</td></tr>");
-});
-function val(i){return document.getElementById(i).value}
-function book(){
-var m="Booking enquiry\nSe: "+val("f")+"\nTak: "+val("t")+"\nDate: "+val("d")+"\nGaadi: "+val("v");
-location.href="https://wa.me/919639906079?text="+encodeURIComponent(m);
-}
+function $(i){return document.getElementById(i)}
+function add(i,h){$(i).insertAdjacentHTML("beforeend",h)}
+[["➡️","One Way"],["🔁","Round Trip"],["🏙️","Local Tour"],["✈️","Airport Taxi"],["🚉","Railway Station"],["💍","Shaadi Booking"],["🛕","Tirth Yatra"],["💼","Corporate"]].forEach(function(x){add("s",'<div class="card"><i>'+x[0]+'</i><b>'+x[1]+'</b></div>')});
+[["🚗","Hatchback","3","9–15"],["🚘","Sedan","4","10–16"],["🚙","SUV Ertiga","6","14–20"],["🚙","Innova Crysta","6–7","18–24"],["🚐","Tempo Traveller","12–25","24–30"],["🚐","Force Urbania","12–17","30–40"],["🚌","Mini / Luxury Bus","21–40","45–65"],["🏎️","Luxury Car","3–4","65–95"]].forEach(function(x){add("c",'<div class="card"><i>'+x[0]+'</i><b>'+x[1]+'</b>'+x[2]+' seat<div class="price">₹'+x[3]+'/km</div></div>');add("v","<option>"+x[1]+"</option>")});
+[["Agra","Jaipur",244,"3,400","3,900"],["Noida","Jaipur",296,"4,150","4,750"],["Vrindavan","Jaipur",240,"3,350","3,850"],["Mathura","Jaipur",229,"3,200","3,650"],["Ghaziabad","Jaipur",312,"4,350","5,000"],["Greater Noida","Jaipur",312,"4,350","5,000"],["Lucknow","Jaipur",585,"8,200","9,350"],["Govardhan","Jaipur",214,"3,000","3,400"],["Agra","Ajmer",395,"5,550","6,300"],["Kanpur","Jaipur",521,"7,300","8,350"],["Agra","Sawai Madhopur",296,"4,150","4,750"],["Prayagraj","Jaipur",757,"10,600","12,100"]].forEach(function(x){add("r",'<div class="card"><b>'+x[0]+' → '+x[1]+'</b>'+x[2]+' km<div class="price">Sedan ₹'+x[3]+' se<br>Ertiga ₹'+x[4]+' se</div></div>')});
+"Agra,Vrindavan,Mathura,Noida,Greater Noida,Ghaziabad,Lucknow,Kanpur,Varanasi,Prayagraj,Ayodhya,Gorakhpur,Jhansi,Meerut,Aligarh,Bareilly,Moradabad,Saharanpur".split(",").forEach(function(x){add("ct","<span>"+x+"</span>")});
+function book(){var m="Booking enquiry\nTrip: "+$("y").value+"\nSe: "+$("f").value+"\nTak: "+$("t").value+"\nDate: "+$("d").value+"\nGaadi: "+$("v").value;location.href="https://wa.me/919639906079?text="+encodeURIComponent(m)}
 </script>
 </body>
 </html>
