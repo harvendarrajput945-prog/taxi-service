@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Way Routes | UP Taxi Seva</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><b>🚕 UP Taxi Seva</b><a href="index.html">Home</a><a href="about.html">About</a><a href="fleet.html">Gaadiyan</a><a href="routes.html">Routes</a><a href="contact.html">Sampark</a></nav>
+<header><h1>Popular One Way Routes</h1><p>Route chunein aur WhatsApp par booking poochein</p></header>
+<section>
+<h2>Route aur Kiraya</h2>
+<div class="grid" id="list"></div>
+<p><small>Antim kiraya booking par confirm hoga. Toll, parking aur state tax pehle pooch lein.</small></p>
+</section>
+<footer><h3>UP Taxi Seva</h3><p>Phone / WhatsApp: <a href="tel:+919639906079">9639906079</a><br>Email: <a href="mailto:digitalgamehub03@gmail.com">digitalgamehub03@gmail.com</a></p></footer>
+<div class="bar"><a class="btn call" href="tel:+919639906079">📞 Call</a><a class="btn" href="https://wa.me/919639906079">WhatsApp</a></div>
+<script>
+[["Agra","Jaipur",244,"3,400","3,900"],["Noida","Jaipur",296,"4,150","4,750"],["Vrindavan","Jaipur",240,"3,350","3,850"],["Mathura","Jaipur",229,"3,200","3,650"],["Ghaziabad","Jaipur",312,"4,350","5,000"],["Greater Noida","Jaipur",312,"4,350","5,000"],["Lucknow","Jaipur",585,"8,200","9,350"],["Govardhan","Jaipur",214,"3,000","3,400"],["Agra","Ajmer",395,"5,550","6,300"],["Kanpur","Jaipur",521,"7,300","8,350"],["Agra","Sawai Madhopur",296,"4,150","4,750"],["Prayagraj","Jaipur",757,"10,600","12,100"]].forEach(function(x){
+var msg=encodeURIComponent("Booking enquiry: "+x[0]+" se "+x[1]);
+document.getElementById("list").insertAdjacentHTML("beforeend",'<div class="card"><b>'+x[0]+' → '+x[1]+'</b>'+x[2]+' km<div class="price">Sedan ₹'+x[3]+' se<br>Ertiga ₹'+x[4]+' se</div><a class="btn" href="https://wa.me/919639906079?text='+msg+'">Book</a></div>');
+});
+</script>
+</body>
+</html>
