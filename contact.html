@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sampark | UP Taxi Seva</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><b>🚕 UP Taxi Seva</b><a href="index.html">Home</a><a href="about.html">About</a><a href="fleet.html">Gaadiyan</a><a href="routes.html">Routes</a><a href="contact.html">Sampark</a></nav>
+<header><h1>Humse Sampark Karein</h1><p>Call, WhatsApp ya email karein</p></header>
+<section>
+<h2>Sandesh Bhejein</h2>
+<div class="box">
+<input id="n" placeholder="Aapka naam">
+<input id="m" placeholder="Aapka sawal ya safar ki jaankari">
+<button class="btn" onclick="send()">WhatsApp par bhejein</button>
+</div>
+</section>
+<section>
+<div class="grid">
+<div class="card"><i>📞</i><b>Phone</b><a href="tel:+919639906079">9639906079</a></div>
+<div class="card"><i>✉️</i><b>Email</b><a href="mailto:digitalgamehub03@gmail.com" style="word-break:break-all">digitalgamehub03@gmail.com</a></div>
+</div>
+</section>
+<footer><h3>UP Taxi Seva</h3><p>Aapka safar, hamari zimmedari</p></footer>
+<div class="bar"><a class="btn call" href="tel:+919639906079">📞 Call</a><a class="btn" href="https://wa.me/919639906079">WhatsApp</a></div>
+<script>
+function send(){
+var t="Naam: "+document.getElementById("n").value+"\nSandesh: "+document.getElementById("m").value;
+location.href="https://wa.me/919639906079?text="+encodeURIComponent(t);
+}
+</script>
+</body>
+</html>
