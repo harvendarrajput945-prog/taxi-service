@@ -102,7 +102,19 @@ location.href="https://wa.me/919639906079?text="+encodeURIComponent(m);
 document.querySelectorAll("#r .card").forEach(function(c){
 var route=c.querySelector("b").textContent;
 c.insertAdjacentHTML("beforeend",'<a class="btn" href="https://wa.me/919639906079?text='+encodeURIComponent("Booking: "+route)+'">Book</a>');
+}); 
+ (function(){
+var st=document.createElement("style");
+st.textContent="#c{grid-template-columns:1fr}.car-row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px;box-shadow:0 6px 18px #0f172a1a;text-align:center}.car-pic{width:45%;font-size:4rem}.car-pic img{width:100%;height:110px;object-fit:contain}.car-info{flex:1}.car-info h3{margin:0}.seat{display:inline-block;background:#fbbf24;border-radius:8px;padding:6px 14px;margin:6px}.car-info a{display:block;color:#16a34a;font-weight:600}";
+document.head.appendChild(st);
+var cars=[["AC Hatchback","3","9","hatchback.jpg","🚗"],["AC Sedan","4","10","sedan.jpg","🚘"],["AC SUV Ertiga","6","14","ertiga.jpg","🚙"],["Innova Crysta","6–7","18","crysta.jpg","🚙"],["Tempo Traveller","12–25","24","tempo.jpg","🚐"],["Force Urbania","12–17","30","urbania.jpg","🚐"],["Mini / Luxury Bus","21–40","45","bus.jpg","🚌"],["Luxury Car","3–4","65","luxury.jpg","🏎️"]];
+var box=document.getElementById("c");
+box.innerHTML="";
+cars.forEach(function(x){
+var text=encodeURIComponent("Booking enquiry: "+x[0]);
+box.insertAdjacentHTML("beforeend",'<div class="car-row"><div class="car-pic"><img src="'+x[3]+'" alt="'+x[0]+'" onerror="this.parentNode.textContent=\''+x[4]+'\'"></div><div class="car-info"><h3>'+x[0]+'</h3><span class="seat">'+x[1]+' seats</span><div class="price">₹'+x[2]+'/km se</div><a href="https://wa.me/919639906079?text='+text+'">Book on WhatsApp</a></div></div>');
 });
+})();
 </script>
 </body>
 </html>
