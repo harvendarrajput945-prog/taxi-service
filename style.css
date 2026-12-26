@@ -16,3 +16,12 @@ input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #d6d3d1;borde
 details{background:#fff;border-radius:12px;padding:14px;margin:8px 0}summary{font-weight:600}
 footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:28px 16px}footer a{color:#fbbf24}
 .bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px;background:#fff}.bar .call{background:#1e3a8a}
+header{background:radial-gradient(circle at 85% 15%,#fbbf2466,transparent 45%),linear-gradient(135deg,#020617,#172554 60%,#1e40af);padding:60px 18px 76px;border-radius:0 0 36px 36px;box-shadow:0 10px 30px #0f172a55}
+header h1{font-weight:800;text-shadow:0 4px 14px #0008}
+header .btn{box-shadow:0 8px 20px #f59e0b88}
+.road{height:8px;max-width:320px;margin:0 auto 22px;background:repeating-linear-gradient(90deg,#fbbf24 0 30px,transparent 30px 50px)}
+header .car{display:inline-block;animation:drive 3s ease-in-out infinite alternate}
+@keyframes drive{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+.card{border-top:4px solid #f59e0b;transition:transform .2s}
+.card:active,.card:hover{transform:translateY(-4px)}
+nav{box-shadow:0 4px 14px #0004}
