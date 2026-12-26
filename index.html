@@ -46,10 +46,24 @@ footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:28px 16px}foot
 </svg>
 <a class="btn" style="max-width:260px;margin:18px auto 0;background:#f59e0b" href="#book">Abhi Book Karein</a>
 </header>
-<section id="book"><h2>Booking Enquiry</h2><div class="box">
-<select id="y"><option>One Way</option><option>Round Trip</option><option>Local Tour</option><option>Airport / Station</option></select>
-<input id="f" placeholder="Kahan se"><input id="t" placeholder="Kahan tak"><input id="d" type="date" aria-label="Date"><select id="v"></select>
-<button class="btn" onclick="book()">WhatsApp par bhejein</button></div></section>
+<section id="book"><div class="box">
+<div class="tabs">
+<button class="on" onclick="tab(this)">One Way</button>
+<button onclick="tab(this)">Round Trip</button>
+<button onclick="tab(this)">Local Tour</button>
+<button onclick="tab(this)">Airport / Station</button>
+</div>
+<input id="y" type="hidden" value="One Way">
+<input id="f" placeholder="📍 Pickup shehar">
+<input id="t" placeholder="🏁 Drop shehar">
+<input id="d" type="date" aria-label="Jaane ki date">
+<input id="back" type="date" aria-label="Wapsi ki date" hidden>
+<input id="ph" type="tel" placeholder="📱 Aapka mobile number">
+<select id="v"></select>
+<button class="btn" onclick="book()">Kiraya Poochein</button>
+</div>
+<div class="usp"><div>✅ Saaf kiraya</div><div>🕐 24x7 seva</div><div>🛣️ One way cab</div><div>💬 WhatsApp booking</div></div>
+</section>
 <section><h2>Hamari Services</h2><div class="grid" id="s"></div></section>
 <section id="fleet"><h2>Gaadiyan aur Kiraya</h2><div class="grid" id="c"></div></section>
 <section id="routes"><h2>Popular One Way Routes</h2><div class="grid" id="r"></div><p><small>Antim kiraya booking par confirm hoga. Toll, parking aur state tax pehle pooch lein.</small></p></section>
